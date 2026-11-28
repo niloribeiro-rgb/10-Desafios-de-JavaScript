@@ -71,7 +71,7 @@ function q5() {
   selectFiltrar.addEventListener('change', () => {
     pesquisa()
   })
-
+  
   function pesquisa() {
 
     let pesquisa = inputPesquisa.value
