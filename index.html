@@ -10,6 +10,9 @@
     <script src="js/q2.js" defer></script>
     <script src="js/q3.js" defer></script>
     <script src="js/q4eQ5.js" defer></script>
+
+     <script src="js/q6.js" defer></script>
+
     <!-- type="module" faz nao funcionar o onclick-->
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -27,20 +30,17 @@
 
     <div id="jsContainer"></div>
 
+<!--quetao6-->
 
+<input type="text" id="Q6produto" placeholder="Produto">
+<input type="number" id="Q6codigo" placeholder="Codigo">
+<input type="number" id="Q6quatidade" placeholder="Quatidade">
+<input type="number" id="Q6precoUnitario" placeholder="Preco Unitario">
+<button onclick="q6('adicionar')">adicionar</button>
+<button onclick="q6('mostrar')">mostrar</button>
 
-    <!-- questao 4 -->
-    <br>
-    <input type="text" id="inputPesquisaAluno">
-    <div class="selectContainer">
-        <select name="" id="inputFiltrarCurso">
-            <option value="todos">Todos</option>
-            <option value="ti">TI</option>
-            <option value="moda">Moda</option>
-        </select>
-    </div>
-    <div id="q5JsContainer"></div>
-   
+<div id="q6JsContainer"></div>
+
 
 </body>
 

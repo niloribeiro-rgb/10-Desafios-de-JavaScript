@@ -37,7 +37,9 @@ function q4(opcaoBotao) {
                 stop = true
             }
         })
-        if (stop == true) {
+
+      if (stop == true) {
+          // parar q4 e nao o forEach
             return
         }
 
@@ -49,36 +51,44 @@ function q4(opcaoBotao) {
     alunos.forEach((aluno, index) => {
         registros += `${index + 1}. nome: ${aluno.nome}, idade: ${aluno.idade}, curso: ${aluno.curso}, matricula: ${aluno.matricula}\n`
     })
-    alert(registros)
+
+  alert(registros)
+  q5()
 }
 
 //q5
+function q5() {
+  const inputPesquisa = document.querySelector(`#inputPesquisaAluno`)
+  const selectFiltrar = document.querySelector(`#inputFiltrarCurso`)
+  const container = document.querySelector(`#q5JsContainer`)
 
-const inputPesquisa = document.querySelector(`#inputPesquisaAluno`)
-const selectFiltrar = document.querySelector(`#inputFiltrarCurso`)
-const container = document.querySelector(`#q5JsContainer`)
+  pesquisa()
 
-inputPesquisa.addEventListener('input', () => {
+  inputPesquisa.addEventListener('input', () => {
     pesquisa()
-})
+  })
 
-selectFiltrar.addEventListener('change', () => {
+  selectFiltrar.addEventListener('change', () => {
     pesquisa()
-})
+  })
 
-function pesquisa() {
+  function pesquisa() {
+
     let pesquisa = inputPesquisa.value
     let cursoSelecionado = selectFiltrar.value
     let alunosNome = []
     if (cursoSelecionado == "todos") {
-        alunosNome = alunos.map((aluno) => aluno.nome)
+
+
+      alunosNome = alunos.map((aluno) => aluno.nome)
     }
     else {
-        alunos.forEach((aluno) => {
-            if (aluno.curso.toLowerCase() === cursoSelecionado) {
-                alunosNome.push(aluno.nome)
-            }
-        })
+      alunos.forEach((aluno) => {
+        if (aluno.curso.toLowerCase() === cursoSelecionado) {
+          alunosNome.push(aluno.nome)
+        }
+      })
+
     }
 
 
@@ -86,12 +96,14 @@ function pesquisa() {
 
     let html = `${resultados.length} resultados <br> <br>`
     if (resultados.length == 0) {
-        html += "Nenhum encontrado"
+
+      html += "Nenhum encontrado"
     }
     else {
-        html += "<ol>"
-        resultados.forEach((resultado) => { html += `<li>${resultado}</li>` })
-        html += "</ol>"
+      html += "<ol>"
+      resultados.forEach((resultado) => { html += `<li>${resultado}</li>` })
+      html += "</ol>"
     }
     container.innerHTML = html
+  }
 }

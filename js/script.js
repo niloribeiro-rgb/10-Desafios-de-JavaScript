@@ -22,16 +22,32 @@ const dados = [
     <input type="text" id="matricula" placeholder="matrícula">
     <button onclick="q4('salvar')">salvar</button>
     <button onclick="q4('mostrar')">mostrar</button>
+
+    <br>
+    <h1>Questão 5 — Sistema de Pesquisa e Filtro</h1>
+    <input type="text" id="inputPesquisaAluno">
+    <div class="selectContainer">
+        <select name="" id="inputFiltrarCurso">
+            <option value="todos">Todos</option>
+            <option value="ti">TI</option>
+            <option value="moda">Moda</option>
+        </select>
+    </div>
+    <div id="q5JsContainer"></div>
 `}
     ,
     {
-        titulo: "Questão 5 — Sistema de Pesquisa e Filtro", html: ` <input type="text" id="q4nome" placeholder="nome">
-    <input type="number" id="idade" placeholder="idade">
-    <input type="text" id="curso" placeholder="curso">
-    <input type="number" id="matricula" placeholder="matrícula">
-    <button onclick="q4('salvar')">Salvar</button>
-    <button onclick="q4('mostrar')">Mostrar Todos</button>
+        titulo: "", html: ` <input type="text" id="Q6produto" placeholder="Produto">
+        <input type="number" id="Q6codigo" placeholder="Codigo">
+        <input type="number" id="Q6quatidade" placeholder="Quatidade">
+        <input type="number" id="Q6precoUnitario" placeholder="Preco Unitario">
+        <button onclick="q6('adicionar')">adicionar</button>
+        <button onclick="q6('mostrar')">mostrar</button>
+        
+        <div id="q6JsContainer"></div>
+
 `}
+    
 ]
 
 const questoes = document.querySelector(`#questoes`)
@@ -44,8 +60,13 @@ questoes.addEventListener('change', () => { inserirQuestoes(questoes.value) })
 inserirQuestoes(1)
 function inserirQuestoes(questao) {
     let posicao = Number(questao) - 1
-    let html = dados[posicao].html
+
+  let html = dados[posicao].html
     jsContainer.innerHTML = html
     titulo.innerHTML = `
         <h1>${dados[posicao].titulo}</h1>`
+
+  if (questao == 4) {
+    q5()
+  }
 }
