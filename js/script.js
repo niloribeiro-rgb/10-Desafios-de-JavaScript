@@ -1,32 +1,38 @@
 const dados = [
-    {
-        titulo: "Questão 1 — Calculadora de Média Escolar", html: `<input type="text" id="nomeAluno" placeholder=" nome do aluno"><input type='number' id='nota1' placeholder='Nota 1'>
+  {
+    titulo: "Questão 1 — Calculadora de Média Escolar",
+    html: `<input type="text" id="nomeAluno" placeholder=" nome do aluno"><input type='number' id='nota1' placeholder='Nota 1'>
     <input type='number' id='nota2' placeholder='Nota 2'>
     <input type='number' id='nota3' placeholder='Nota 3'>
-    <button onclick='q1()'>Calcular</button>`},
-    {
-        titulo: "Questão 2 — Gerador de Tabuada Interativa", html: `<input type="number" id="numTabuada" placeholder="Num para Tabuada">
-        <button onclick="q2()">Tabuada</button>`}
-    ,
-    {
-        titulo: "Questão 3 — Simulador de Compras com Desconto", html: `<input type="text" id="nomeProduto" placeholder=" nome do produto">
+    <button onclick='q1()'>Calcular</button>`,
+  },
+  {
+    titulo: "Questão 2 — Gerador de Tabuada Interativa",
+    html: `<input type="number" id="numTabuada" placeholder="Num para Tabuada">
+        <button onclick="q2()">Tabuada</button>`,
+  },
+  {
+    titulo: "Questão 3 — Simulador de Compras com Desconto",
+    html: `<input type="text" id="nomeProduto" placeholder=" nome do produto">
     <input type="number" id="valor" placeholder="valor unitário">
     <input type="number" id="quantidade" placeholder="quantidade">
     <input type="number" id="desconto" placeholder="percentual de desconto(%)">
-    <button onclick="q3()">Calcular</button>`}
-    ,
-    {
-        titulo: "Questão 4 — Cadastro e Listagem de Alunos", html: ` <input type="text" id="q4nome" placeholder="nome">
+    <button onclick="q3()">Calcular</button>`,
+  },
+  {
+    titulo: "Questão 4 — Cadastro e Listagem de Alunos",
+    html: ` <input type="text" id="q4nome" placeholder="nome">
     <input type="number" id="idade" placeholder="idade">
     <input type="text" id="curso" placeholder="curso">
     <input type="text" id="matricula" placeholder="matrícula">
     <button onclick="q4('salvar')">salvar</button>
     <button onclick="q4('mostrar')">mostrar</button>
 
-`}
-    ,
-    {
-        titulo: "Questão 5 — Sistema de Pesquisa e Filtro", html: ` <input type="text" id="inputPesquisaAluno">
+`,
+  },
+  {
+    titulo: "Questão 5 — Sistema de Pesquisa e Filtro",
+    html: ` <input type="text" id="inputPesquisaAluno">
         <div class="selectContainer">
             <select name="" id="inputFiltrarCurso">
                 <option value="todos">Todos</option>
@@ -35,50 +41,92 @@ const dados = [
             </select>
         </div>
         <div id="q5JsContainer"></div>
-
-`}
-    ,
-    {
-        titulo: "Questão 6 — Controle de Estoque", html: ` <input type="text" id="Q6produto" placeholder="Produto">
+`,
+  },
+  {
+    titulo: "Questão 6 — Controle de Estoque",
+    html: ` <input type="text" id="Q6produto" placeholder="Produto">
         <input type="number" id="Q6codigo" placeholder="Codigo">
         <input type="number" id="Q6quatidade" placeholder="Quatidade">
         <input type="number" id="Q6precoUnitario" placeholder="Preco Unitario">
         <button onclick="q6('adicionar')">adicionar</button>
         <button onclick="q6('mostrar')">mostrar</button>
-        
+
         <div id="q6JsContainer"></div>
 
-`}
-    
-]
+`,
+  },
+  {
+    titulo: "Questão 7 — Sistema de Monitoramento da Frequencia Escolar",
+    html: ` <input type="text" id="q7nome" placeholder="nome">
+            <input type="number" id="q7matricula" placeholder="matrícula">
+            <input type="text" id="q7turma" placeholder="turma">
+            <input type="text" id="q7curso" placeholder="curso">
 
-const questoes = document.querySelector(`#questoes`)
-const jsContainer = document.querySelector(`#jsContainer`)
-const titulo = document.querySelector(`.titulo`)
+            <div id="q7JsContainer"></div>
+
+            <button onclick="q7('cadastrar')">cadastrar</button>
+            <input type="date" id="q7data">
+    `,
+  },
+  {
+    titulo: "Questão 8 — Sistema de Gerenciamento de tarefas",
+    html: `
+        `,
+  },
+  {
+    titulo: "Questão 9 — Dashboard de Indicadores Escolares",
+    html: ` <h4>Criar turma</h4>
+    <input type="text" id="q9turma" placeholder="Criar turma">
+    <button onclick="q9('criarTurma')">Criar turma</button>
+
+    <br>
+    <h4>Adicionar aluno</h4>
+    <input type="text" id="q9nome" placeholder="nome">
+    <div id="divSelect">
+        <select name="" id="q9selecionarTurma">
+            <option value="emii">emii</option>
+        </select>
+    </div>
+    <input type="number" id="q9nota1" placeholder="nota 1">
+    <input type="number" id="q9nota2" placeholder="nota 2">
+    <input type="number" id="q9nota3" placeholder="nota 3">
+    <input type="number" id="q9nota4" placeholder="nota 4">
+
+    <input type="number" id="frequencia" placeholder="frequencia">
+    <button onclick="q9('adicionarAluno')">Adicionar Aluno</button>
+            `,
+  },
+];
+
+const questoes = document.querySelector(`#questoes`);
+const jsContainer = document.querySelector(`#jsContainer`);
+const titulo = document.querySelector(`.titulo`);
 
 // evento change no addEventlistener para select
-questoes.addEventListener('change', () => { inserirQuestoes(questoes.value) })
+questoes.addEventListener("change", () => {
+  inserirQuestoes(questoes.value);
+});
 
-inserirQuestoes(1)
+inserirQuestoes(1);
 function inserirQuestoes(questao) {
   if (questao == "4e5") {
-    let posicao4 = 4 - 1 
-    let posicao5 = 5 - 1 
-    let html = dados[posicao4].html
-    html += `<br>`
-    html += `<h1>${dados[posicao5].titulo}</h1>`
-    html += dados[posicao5].html
-    jsContainer.innerHTML = html
+    let posicao4 = 4 - 1;
+    let posicao5 = 5 - 1;
+    let html = dados[posicao4].html;
+    html += `<br>`;
+    html += `<h1>${dados[posicao5].titulo}</h1>`;
+    html += dados[posicao5].html;
+    jsContainer.innerHTML = html;
     titulo.innerHTML = `
-        <h1>${dados[posicao4].titulo}</h1>`
-    q5()
-  }
-  else{
-    let posicao = Number(questao) - 1
+        <h1>${dados[posicao4].titulo}</h1>`;
+    q5();
+  } else {
+    let posicao = Number(questao) - 1;
 
-    let html = dados[posicao].html
-    jsContainer.innerHTML = html
+    let html = dados[posicao].html;
+    jsContainer.innerHTML = html;
     titulo.innerHTML = `
-        <h1>${dados[posicao].titulo}</h1>`
+        <h1>${dados[posicao].titulo}</h1>`;
   }
 }

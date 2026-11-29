@@ -4,14 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>revisao</title>
     <script src="js/script.js" defer></script>
     <script src="js/q1.js" defer></script>
     <script src="js/q2.js" defer></script>
     <script src="js/q3.js" defer></script>
     <script src="js/q4eQ5.js" defer></script>
-
-     <script src="js/q6.js" defer></script>
+    <script src="js/q6.js" defer></script>
+    <script src="js/q7.js" defer></script>
+    <script src="js/q8.js" defer></script>
+    <script src="js/q9.js" defer></script>
 
     <!-- type="module" faz nao funcionar o onclick-->
     <link rel="stylesheet" href="css/style.css">
@@ -25,22 +27,38 @@
             <option value="3">Questao 3</option>
             <option value="4e5">Questao 4 e 5</option>
             <option value="6">Questao 6</option>
+            <option value="7">Questao 7</option>
+            <option value="8">Questao 8</option>
+            <option value="9">Questao 9</option>
         </select>
     </div>
     <div class="titulo"></div>
 
     <div id="jsContainer"></div>
 
-<!--quetao6-->
+<!--quetao9-->
+<div id="q8divTituloFuncao">
+    <h4>Cadastrar tarefa</h4>
+</div>
 
-<!--<input type="text" id="Q6produto" placeholder="Produto">
-<input type="number" id="Q6codigo" placeholder="Codigo">
-<input type="number" id="Q6quatidade" placeholder="Quatidade">
-<input type="number" id="Q6precoUnitario" placeholder="Preco Unitario">
-<button onclick="q6('adicionar')">adicionar</button>
-<button onclick="q6('mostrar')">mostrar</button>
-
-<div id="q6JsContainer"></div>-->
+<input type="text" id="q8titulo" placeholder="Titulo">
+<textarea id="q8descricao" placeholder="Descricao"></textarea>
+<select id="q8prioridade">
+    <option value="alta">prioridade alta</option>
+    <option value="media">prioridade media</option>
+    <option value="baixa">prioridade baixa</option>
+</select>
+<input type="date" id="q8inputPrazo">
+<div id="q8divBotao">
+    <button onclick="q8criarOUmudarTarefa('criar')">Criar tarefa</button>
+</div>
+<br>
+<h4>Tarefas</h4>
+<select id="q8selectOrdem">
+    <option value="ordenarPrazo">Ordenar por prazo</option>
+    <option value="ordenarPrioridade">Ordenar por prioridade</option>
+</select>
+<div id="q8container"></div>
 
 
 </body>

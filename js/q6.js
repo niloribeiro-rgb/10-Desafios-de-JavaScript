@@ -2,7 +2,6 @@ let produtos = [
   {produto: "Minecraft", codigo:123, quantidade:0, precoUnitario:0}
 ] 
 
-  // ATENCAO 
 function q6(funcao) { 
   
   const inputProduto = document.querySelector(`#Q6produto`)
