@@ -60,6 +60,7 @@ function q8criarOUmudarTarefa(acao, index,idMudar) {
     tarefas.push({id:id, titulo: titulo, descricao: descricao, statusProridade: prioridade, prazo: prazo, statusConcluida: false })
     console.log(tarefas.length)
     limparPreenchimento()
+    
   }
   if (acao == 'mudar') { 
     tarefas[index] = {id: idMudar, titulo: titulo, descricao: descricao, statusProridade: prioridade, prazo: prazo, statusConcluida: false }
@@ -71,6 +72,7 @@ function q8criarOUmudarTarefa(acao, index,idMudar) {
 
 function q8encontarId(id) {
   let indexId = tarefas.findIndex(tarefa => tarefa.id == id)
+  // provalvelmente nao ocorrera o if
   if (indexId == -1) {
     console.log("nao existe mais tarefa com id")
   }
@@ -83,9 +85,13 @@ function q8atualizarTarefas() {
   let container = q8pegarElementos('container')
   let {titulo,descricao, prioridade ,prazo, ordem} = q8pegarElementos('values')
 
+  // o padrao
   let ordemDasTarefas = tarefas
   if (ordem == 'ordenarPrioridade') {
-    ordemDasTarefas = Q8organiarPorPrioridade()
+    ordemDasTarefas = Q8organizarPorPrioridade()
+  }
+  if (ordem == 'ordenarPrazo') {
+    ordemDasTarefas = q8organizarPorPrazo()
   }
   // 'ordemPrioridade'
   
@@ -117,7 +123,7 @@ function q8atualizarTarefas() {
   })
   container.innerHTML = html
 }
-function Q8organiarPorPrioridade() {
+function Q8organizarPorPrioridade() {
   let tarefasPrioridadeAlta = tarefas.filter(tarefa => tarefa.statusProridade.includes('alta'))
   let tarefasPrioridadeMedia = tarefas.filter(tarefa => tarefa.statusProridade.includes('media'))
   let tarefasPrioridadeBaixa = tarefas.filter(tarefa => tarefa.statusProridade.includes('baixa'))
@@ -136,6 +142,23 @@ function Q8organiarPorPrioridade() {
 
   console.log(tarefasOrganizadasPrioridade.length)
   return tarefasOrganizadasPrioridade
+}
+function q8organizarPorPrazo() {
+  let ano = 0
+  let mes = 0
+  let dia = 0
+  let anoMesDia = 0
+  let tarefasNumData = tarefas.map(tarefa => {
+    ano = tarefa.prazo[0] + tarefa.prazo[1] + tarefa.prazo[2] + tarefa.prazo[3]
+    mes = tarefa.prazo[5] + tarefa.prazo[6]
+    dia = tarefa.prazo[8] + tarefa.prazo[9]
+    anoMesDia = Number(ano + "" + mes + "" + dia)
+    // ...tarefa é oque ja tinha na lista, em poucas linhas (resumido o comando)
+    return ({ ...tarefa, numAnoMesDia: anoMesDia})
+  })
+  tarefasNumData.sort((tarefaA, tarefaB) => tarefaB.numAnoMesDia - tarefaA.numAnoMesDia)
+  console.log(`Organizado por prazo (${tarefasNumData[0].prazo} ate ${tarefasNumData[tarefasNumData.length-1].prazo})`)
+  return tarefasNumData
 }
 
 function q8mudarStatusConcluida(id) {
