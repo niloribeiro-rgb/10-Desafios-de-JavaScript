@@ -74,7 +74,7 @@ const dados = [
     html: `<div id="q8divTituloFuncao">
         <h4>Cadastrar tarefa</h4>
     </div>
-    
+
     <input type="text" id="q8titulo" placeholder="Titulo">
     <textarea id="q8descricao" placeholder="Descricao"></textarea>
     <select id="q8prioridade">
@@ -88,6 +88,13 @@ const dados = [
     </div>
     <br>
     <h4>Tarefas</h4>
+    <select id="q8selectFiltrar">
+        <option value="todas">Todas</option>
+        <option value="filtrarPendentes">Filtar por pendentes</option>
+        <option value="filtrarConcluidas">Filtar por concluidas</option>
+        <option value="filtrarAtrazadas">Filtar por atrazadas</option>
+    </select>
+
     <select id="q8selectOrdem">
         <option value="ordenarPrazo">Ordenar por prazo</option>
         <option value="ordenarPrioridade">Ordenar por prioridade</option>
