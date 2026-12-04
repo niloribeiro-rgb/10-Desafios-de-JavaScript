@@ -43,17 +43,24 @@ const dados = [
         <div id="q5JsContainer"></div>
 `,
   },
-  {
+ {
     titulo: "Questão 6 — Controle de Estoque",
-    html: ` <input type="text" id="Q6produto" placeholder="Produto">
+    html: `<h4>Cadastrar Produto</h4>
+        <input type="text" id="Q6produto" placeholder="Produto">
         <input type="number" id="Q6codigo" placeholder="Codigo">
-        <input type="number" id="Q6quatidade" placeholder="Quatidade">
+        <input type="number" id="Q6quatidade" placeholder="Quantidade">
         <input type="number" id="Q6precoUnitario" placeholder="Preco Unitario">
         <button onclick="q6('adicionar')">adicionar</button>
         <button onclick="q6('mostrar')">mostrar</button>
 
-        <div id="q6JsContainer"></div>
+        <br><br>
+        <h4>Movimentar Estoque (Entrada / Saída)</h4>
+        <input type="number" id="Q6codigoMov" placeholder="Código do produto">
+        <input type="number" id="Q6qtdMov" placeholder="Quantidade">
+        <button onclick="q6('entrada')">Registrar Entrada</button>
+        <button onclick="q6('saida')">Registrar Saída</button>
 
+        <div id="q6JsContainer"></div>
 `,
   },
   {
