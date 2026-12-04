@@ -65,15 +65,18 @@ const dados = [
   },
   {
     titulo: "Questão 7 — Sistema de Monitoramento da Frequencia Escolar",
-    html: ` <input type="text" id="q7nome" placeholder="nome">
+    html: `<h4>Cadastrar Estudante</h4>
+            <input type="text" id="q7nome" placeholder="nome">
             <input type="number" id="q7matricula" placeholder="matrícula">
             <input type="text" id="q7turma" placeholder="turma">
             <input type="text" id="q7curso" placeholder="curso">
+            <button onclick="q7('cadastrar')">cadastrar</button>
+
+            <br><br>
+            <h4>Chamada por Data</h4>
+            <input type="date" id="q7data">
 
             <div id="q7JsContainer"></div>
-
-            <button onclick="q7('cadastrar')">cadastrar</button>
-            <input type="date" id="q7data">
     `,
   },
   {
