@@ -114,15 +114,16 @@ const dados = [
   },
   {
     titulo: "Questão 9 — Dashboard de Indicadores Escolares",
-    html: ` <h4>Criar turma</h4>
+    html: `<h4>Criar turma</h4>
     <input type="text" id="q9turma" placeholder="Criar turma">
     <button onclick="q9('criarTurma')">Criar turma</button>
 
-    <br>
+    <br><br>
     <h4>Adicionar aluno</h4>
     <input type="text" id="q9nome" placeholder="nome">
+    <input type="number" id="q9matricula" placeholder="matrícula">
     <div id="divSelect">
-        <select name="" id="q9selecionarTurma">
+        <select id="q9selecionarTurma">
             <option value="emii">emii</option>
         </select>
     </div>
@@ -130,9 +131,18 @@ const dados = [
     <input type="number" id="q9nota2" placeholder="nota 2">
     <input type="number" id="q9nota3" placeholder="nota 3">
     <input type="number" id="q9nota4" placeholder="nota 4">
-
-    <input type="number" id="frequencia" placeholder="frequencia">
+    <input type="number" id="frequencia" placeholder="frequência (%)">
     <button onclick="q9('adicionarAluno')">Adicionar Aluno</button>
+
+    <hr>
+    <h4>Painel de Indicadores</h4>
+    <div id="q9divFiltroTurma">
+        <select id="q9filtrarTurma" onchange="q9atualizarDashboard()">
+            <option value="todas">Todas as turmas</option>
+            <option value="emii">emii</option>
+        </select>
+    </div>
+    <div id="q9JsContainer"></div>
             `,
   },
 ];
