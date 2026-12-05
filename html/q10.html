@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Questão 10 — Sistema Integrado de Gestão Escolar</title>
+  <link rel="stylesheet" href="../css/q10.css">
+</head>
+<body>
+
+  <header class="topo no-print">
+    <h1>Sistema Integrado de Gestão Escolar</h1>
+    <nav class="menu">
+      <button class="btn-nav ativo" onclick="q10navegar('dashboard', this)">Dashboard</button>
+      <button class="btn-nav" onclick="q10navegar('estudantes', this)">Estudantes</button>
+      <button class="btn-nav" onclick="q10navegar('notas', this)">Notas e Médias</button>
+      <button class="btn-nav" onclick="q10navegar('frequencia', this)">Frequência</button>
+      <button class="btn-nav" onclick="q10navegar('relatorios', this)">Relatórios / Impressão</button>
+    </nav>
+  </header>
+
+  <main class="conteudo">
+
+    <!-- SEÇÃO 1: DASHBOARD -->
+    <section id="sec-dashboard" class="secao">
+      <div class="cabecalho-secao">
+        <h2>Dashboard de Indicadores</h2>
+        <select id="q10dashFiltroTurma" onchange="q10renderizarDashboard()">
+          <option value="todas">Todas as turmas</option>
+        </select>
+      </div>
+      <div id="q10dashboardContainer"></div>
+    </section>
+
+    <!-- SEÇÃO 2: CADASTRO, CONSULTA, EDIÇÃO E EXCLUSÃO -->
+    <section id="sec-estudantes" class="secao oculto">
+      <div class="card">
+        <div id="q10divTituloFuncao">
+          <h4>Cadastrar Estudante</h4>
+        </div>
+        <div class="grid-form">
+          <input type="text" id="q10nome" placeholder="Nome completo">
+          <input type="number" id="q10matricula" placeholder="Matrícula">
+          <input type="text" id="q10turma" placeholder="Turma (ex: emii)">
+          <input type="text" id="q10curso" placeholder="Curso (ex: TI)">
+        </div>
+        <div id="q10divBotao" class="acoes-form">
+          <button onclick="q10criarOuMudarEstudante('criar')">Cadastrar</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>Consulta e Filtros</h4>
+        <div class="grid-form">
+          <input type="text" id="q10pesquisaNome" placeholder="Pesquisar por nome ou matrícula..." oninput="q10renderizarEstudantes()">
+          <select id="q10filtroTurma" onchange="q10renderizarEstudantes()">
+            <option value="todas">Todas as turmas</option>
+          </select>
+          <select id="q10filtroSituacao" onchange="q10renderizarEstudantes()">
+            <option value="todas">Todas as situações</option>
+            <option value="Aprovado">Aprovados</option>
+            <option value="Recuperação">Em Recuperação</option>
+            <option value="Reprovado">Reprovados</option>
+            <option value="alerta">Em Alerta Pedagógico</option>
+          </select>
+        </div>
+        <div id="q10estudantesContainer"></div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3: LANÇAMENTO DE NOTAS -->
+    <section id="sec-notas" class="secao oculto">
+      <div class="card">
+        <h4>Lançar / Atualizar Notas</h4>
+        <div class="grid-form">
+          <select id="q10selectAlunoNota" onchange="q10carregarNotasAluno()"></select>
+          <input type="number" id="q10nota1" placeholder="Nota 1" min="0" max="10" step="0.1">
+          <input type="number" id="q10nota2" placeholder="Nota 2" min="0" max="10" step="0.1">
+          <input type="number" id="q10nota3" placeholder="Nota 3" min="0" max="10" step="0.1">
+          <input type="number" id="q10nota4" placeholder="Nota 4" min="0" max="10" step="0.1">
+        </div>
+        <button onclick="q10salvarNotas()">Salvar Notas e Calcular Média</button>
+      </div>
+      <div id="q10notasContainer"></div>
+    </section>
+
+    <!-- SEÇÃO 4: FREQUÊNCIA E ACOMPANHAMENTO PEDAGÓGICO -->
+    <section id="sec-frequencia" class="secao oculto">
+      <div class="card">
+        <h4>Registro de Chamada</h4>
+        <div class="grid-form">
+          <input type="date" id="q10dataChamada">
+          <select id="q10freqFiltroTurma" onchange="q10renderizarFrequencia()">
+            <option value="todas">Todas as turmas</option>
+          </select>
+        </div>
+      </div>
+      <div id="q10alertasContainer"></div>
+      <div id="q10frequenciaContainer"></div>
+    </section>
+
+    <!-- SEÇÃO 5: RELATÓRIOS PARA IMPRESSÃO -->
+    <section id="sec-relatorios" class="secao oculto">
+      <div class="card no-print">
+        <h4>Gerar Relatório para Impressão</h4>
+        <div class="grid-form">
+          <select id="q10relTipo" onchange="q10renderizarRelatorio()">
+            <option value="geral">Boletim Geral da Instituição</option>
+            <option value="acompanhamento">Relatório de Acompanhamento Pedagógico</option>
+            <option value="individual">Ficha Individual do Estudante</option>
+          </select>
+          <select id="q10relAluno" onchange="q10renderizarRelatorio()"></select>
+          <button onclick="window.print()">Imprimir / Salvar PDF</button>
+        </div>
+      </div>
+      <div id="q10relatorioContainer" class="folha-impressao"></div>
+    </section>
+
+  </main>
+
+  <script src="../js/dados.js"></script>
+  <script src="../js/modulos.js"></script>
+  <script src="../js/interface.js"></script>
+</body>
+</html>

@@ -145,6 +145,11 @@ const dados = [
     <div id="q9JsContainer"></div>
             `,
   },
+  {
+    titulo: "Questão 9 — ",
+    html: `
+    <a href="html/q10.html">questao 10</a>`,
+  },
 ];
 
 const questoes = document.querySelector(`#questoes`);
